@@ -1,0 +1,38 @@
+name: test
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  codec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pulzar-net/pulzr-codec@v0.2.1
+        with:
+          path: .
+  # The mock still builds from decoder.js's schema and records what tests.json
+  # replays.
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r mock/requirements.txt
+      - run: python mock/dish.py vectors > /tmp/vectors.json
+      - name: tests.json replays what the mock answers
+        run: |
+          python - <<'EOF'
+          import json
+          v = json.load(open('/tmp/vectors.json'))
+          t = json.load(open('tests.json'))
+          answers = {json.dumps(r, sort_keys=True) for x in t for r in x['results']}
+          for k in ('status', 'obstructed', 'stow', 'stowed_status', 'reboot', 'refused'):
+              assert json.dumps(v[k], sort_keys=True) in answers, f'{k}: the mock answers differently now'
+          print('ok')
+          EOF

@@ -1,0 +1,75 @@
+{
+  "transport": "ip",
+  "vendor": "Starlink",
+  "model": "Starlink Dish",
+  "accessory": {
+    "role": "uplink",
+    "wan": {
+      "macs": [
+        "00:26:12"
+      ]
+    },
+    "address": "192.168.100.1",
+    "status": "status",
+    "facts": [
+      {
+        "id": "state",
+        "title": "State"
+      },
+      {
+        "id": "alerts",
+        "title": "Alerts"
+      },
+      {
+        "id": "obstructed",
+        "title": "Obstructed",
+        "type": "number",
+        "unit": "%"
+      },
+      {
+        "id": "obstructed_now",
+        "title": "Obstructed Now",
+        "type": "bool"
+      },
+      {
+        "id": "latency_ms",
+        "title": "Latency",
+        "type": "number",
+        "unit": "ms"
+      },
+      {
+        "id": "drop",
+        "title": "Ping Drop",
+        "type": "number",
+        "unit": "%"
+      },
+      {
+        "id": "down_mbps",
+        "title": "Download",
+        "type": "number",
+        "unit": "Mbps"
+      },
+      {
+        "id": "up_mbps",
+        "title": "Upload",
+        "type": "number",
+        "unit": "Mbps"
+      },
+      {
+        "id": "stowed",
+        "title": "Stowed",
+        "type": "bool"
+      },
+      {
+        "id": "uptime_h",
+        "title": "Uptime",
+        "type": "number",
+        "unit": "h"
+      },
+      {
+        "id": "software",
+        "title": "Software"
+      }
+    ]
+  }
+}

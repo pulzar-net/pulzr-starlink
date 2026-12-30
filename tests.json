@@ -1,0 +1,400 @@
+[
+  {
+    "name": "status",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmifWsKOwocdXQwMTAwMDAwMC0wMDAwMDAwMC0wMG1vY2swMRILcmV2M19wcm90bzIaCm1vY2stMS4wLjAiAlVTEgQIoNsF3T5vEoM74j4KDSegCTslAMAoR/A+Af0+YkgRTYU/wO84S40/ZmYaQg=="
+        ]
+      }
+    ],
+    "expect": {
+      "data": {
+        "state": "Connected",
+        "alerts": "None",
+        "obstructed": 0.2,
+        "obstructed_now": false,
+        "latency_ms": 39,
+        "drop": 0.4,
+        "down_mbps": 152.34,
+        "up_mbps": 12.12,
+        "stowed": false,
+        "uptime_h": 26,
+        "software": "mock-1.0.0",
+        "hardware": "rev3_proto2",
+        "id": "ut01000000-00000000-00mock01"
+      },
+      "state": {
+        "state": "Connected",
+        "alerts": "None",
+        "obstructed": 0.2,
+        "obstructed_now": false,
+        "latency_ms": 39,
+        "drop": 0.4,
+        "down_mbps": 152.34,
+        "up_mbps": 12.12,
+        "stowed": false,
+        "uptime_h": 26,
+        "software": "mock-1.0.0",
+        "hardware": "rev3_proto2",
+        "id": "ut01000000-00000000-00mock01"
+      },
+      "intents": [
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "4j4A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "status, obstructed with alerts",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmifXQKOwocdXQwMTAwMDAwMC0wMDAwMDAwMC0wMG1vY2swMRILcmV2M19wcm90bzIaCm1vY2stMS4wLjAiAlVTEgQIoNsF3T5vEoM74j4MDQAAAD4lAMAoRygB6j4ECAEYAfA+Af0+YkgRTYU/wO84S40/ZmYaQg=="
+        ]
+      }
+    ],
+    "expect": {
+      "state": {
+        "obstructed": 12.5,
+        "obstructed_now": true,
+        "alerts": "Motors stuck, Thermal throttle"
+      }
+    }
+  },
+  {
+    "name": "status, the dish is unreachable",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": false,
+        "http_status": 200,
+        "grpc_status": 14,
+        "grpc_message": "unavailable",
+        "messages_b64": []
+      }
+    ],
+    "expect": {
+      "status": "failed",
+      "error": "unavailable"
+    }
+  },
+  {
+    "name": "status, a gateway without ip.grpc",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": false,
+        "error": "refused unknown op ip.grpc"
+      }
+    ],
+    "expect": {
+      "status": "failed",
+      "error": "cannot make gRPC calls yet"
+    }
+  },
+  {
+    "name": "status, refused by the dish",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "EhUIBxIRcGVybWlzc2lvbiBkZW5pZWQ="
+        ]
+      }
+    ],
+    "expect": {
+      "status": "failed",
+      "error": "permission denied"
+    }
+  },
+  {
+    "name": "status, an answer that is not protobuf",
+    "command": "status",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "//8="
+        ]
+      }
+    ],
+    "expect": {
+      "status": "failed",
+      "error": "not a dish Response"
+    }
+  },
+  {
+    "name": "reboot",
+    "command": "reboot",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBnKPgA="
+        ]
+      }
+    ],
+    "expect": {
+      "data": {
+        "done": "Rebooting: back in a few minutes"
+      },
+      "intents": [
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "yj4A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stow, then its status",
+    "command": "stow",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmSfQA="
+        ]
+      },
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmifW4KOwocdXQwMTAwMDAwMC0wMDAwMDAwMC0wMG1vY2swMRILcmV2M19wcm90bzIaCm1vY2stMS4wLjAiAlVTEgQIoNsF3T5vEoM74j4KDSegCTslAMAoR/A+Af0+YkgRTYU/wO84S40/ZmYaQpA/AQ=="
+        ]
+      }
+    ],
+    "expect": {
+      "data": {
+        "done": "Stowing"
+      },
+      "state": {
+        "stowed": true
+      },
+      "intents": [
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "kn0A"
+        },
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "4j4A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "unstow sends unstow",
+    "command": "unstow",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmSfQA="
+        ]
+      },
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmifWsKOwocdXQwMTAwMDAwMC0wMDAwMDAwMC0wMG1vY2swMRILcmV2M19wcm90bzIaCm1vY2stMS4wLjAiAlVTEgQIoNsF3T5vEoM74j4KDSegCTslAMAoR/A+Af0+YkgRTYU/wO84S40/ZmYaQg=="
+        ]
+      }
+    ],
+    "expect": {
+      "state": {
+        "stowed": false
+      },
+      "intents": [
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "kn0CCAE="
+        },
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "4j4A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "identify, a dish",
+    "command": "pulzr.identify",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": true,
+        "http_status": 200,
+        "grpc_status": 0,
+        "grpc_message": "",
+        "messages_b64": [
+          "GBmifWsKOwocdXQwMTAwMDAwMC0wMDAwMDAwMC0wMG1vY2swMRILcmV2M19wcm90bzIaCm1vY2stMS4wLjAiAlVTEgQIoNsF3T5vEoM74j4KDSegCTslAMAoR/A+Af0+YkgRTYU/wO84S40/ZmYaQg=="
+        ]
+      }
+    ],
+    "expect": {
+      "data": {
+        "match": true
+      },
+      "intents": [
+        {
+          "op": "ip.grpc",
+          "port": 9200,
+          "path": "/SpaceX.API.Device.Device/Handle",
+          "message_b64": "4j4A"
+        }
+      ]
+    }
+  },
+  {
+    "name": "identify, nothing answering",
+    "command": "pulzr.identify",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": false,
+        "error": "connection refused"
+      }
+    ],
+    "expect": {
+      "data": {
+        "match": false
+      }
+    }
+  },
+  {
+    "name": "identify, a gRPC server that is not a dish",
+    "command": "pulzr.identify",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [
+      {
+        "ok": false,
+        "http_status": 200,
+        "grpc_status": 12,
+        "grpc_message": "unknown service",
+        "messages_b64": []
+      }
+    ],
+    "expect": {
+      "data": {
+        "match": false
+      }
+    }
+  },
+  {
+    "name": "an unknown command",
+    "command": "dance",
+    "device": {
+      "name": "Starlink",
+      "eui": "acc:5a11",
+      "address": "192.168.100.1"
+    },
+    "results": [],
+    "expect": {
+      "status": "failed",
+      "reason": "unknown"
+    }
+  }
+]

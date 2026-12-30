@@ -1,0 +1,36 @@
+[
+  {
+    "name": "status",
+    "title": "Status",
+    "role": "operator",
+    "remote": true,
+    "expirySeconds": 900,
+    "params": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "reboot",
+    "title": "Reboot",
+    "role": "operator",
+    "remote": true,
+    "confirm": true,
+    "expirySeconds": 900,
+    "params": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "stow",
+    "title": "Stow",
+    "role": "owner",
+    "remote": true,
+    "confirm": true,
+    "expirySeconds": 900,
+    "params": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "unstow",
+    "title": "Unstow",
+    "role": "owner",
+    "remote": true,
+    "expirySeconds": 900,
+    "params": {"type": "object", "properties": {}}
+  }
+]
