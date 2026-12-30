@@ -373,7 +373,7 @@
         "ok": false,
         "http_status": 200,
         "grpc_status": 12,
-        "grpc_message": "unknown service",
+        "grpc_message": "unknown service SpaceX.API.Device.Device",
         "messages_b64": []
       }
     ],
